@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMKN 4 Tasikmalaya - PPLG</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f5;font-family:"Times New Roman",serif;color:#111}
+:root{--blue:#5b76e9;--teal:#168f99}
+header{height:40px;background:#fff;display:flex;align-items:center;padding:0 20px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:30px;font-size:10px}
+.logo{width:28px;height:30px;position:relative;display:inline-block}
+.logo:before{content:"";position:absolute;left:4px;top:3px;width:9px;height:25px;background:#168f99;transform:rotate(-12deg)}
+.logo:after{content:"";position:absolute;left:13px;top:1px;width:17px;height:17px;background:#299da0;border-radius:50% 50% 50% 15%;transform:rotate(25deg)}
+nav{display:flex;gap:28px;margin-right:4%;align-items:center}
+nav a{font-size:10px;color:#111;text-decoration:none;cursor:pointer}
+nav a:hover{text-decoration:underline}
+.wrap{width:min(100%,720px);margin:0 auto;background:#fff}
+.page{display:none}.page.active{display:block}
+.dashboard-hero{height:188px;background:var(--blue);display:flex;position:relative;padding:20px 12px;color:#000}
+.hero-text{font-size:10px;line-height:1.45;width:68%;margin:0}
+.poster{position:absolute;right:42px;top:12px;width:132px;height:166px;border:3px solid #20c2c2;border-radius:8px;background:#e6f4ed;padding:5px;color:#124b40;text-align:center;font-family:Arial,sans-serif;overflow:hidden}
+.poster .minihead{font-size:6px;font-weight:bold;background:#d5f2d9;padding:3px}
+.poster .poster-title{margin-top:8px;font-size:12px;font-weight:900;line-height:1.15}
+.poster .poster-small{font-size:7px;line-height:1.3;margin-top:6px}
+.poster .figures{font-size:25px;margin-top:10px;color:#138b78}
+.hero-button{position:absolute;left:50%;bottom:15px;transform:translateX(-50%);width:140px;height:34px;border:0;border-radius:6px;background:#fff;font-family:inherit;font-size:10px;cursor:pointer}
+.home-cards{height:198px;background:#fff;padding:18px 8.5%;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.home-card{height:161px;background:var(--blue);border-radius:4px;padding:6px 5px;color:white;text-align:center}
+.blank-photo{height:87px;background:white;border-radius:4px}
+.home-card p{font-size:12px;margin:14px 0 0}
+.titlebar{height:32px;background:var(--blue);color:#fff;padding:8px 12px;font-size:14px}
+.teacher-area{height:176px;border:2px solid #12a0ff;background:#fff;padding:17px 34px 8px}
+.teacher-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,70px);gap:10px 38px}
+.teacher-card{background:var(--blue);color:#fff;padding:12px 10px 5px;text-align:center}
+.teacher-card .blank-photo{height:37px}
+.teacher-card p{font-size:9px;margin:5px 0 0}
+.about-title{height:41px;background:var(--blue);color:#fff;padding:10px 20px;font-size:14px}
+.about-title small{display:block;font-size:10px;margin-top:1px}
+.about-card{width:298px;height:100px;margin:19px auto;background:var(--blue);color:#fff;display:flex;align-items:center;padding:15px 25px;gap:27px}
+.profile-photo{width:55px;height:56px;flex:none;border-radius:4px;background:linear-gradient(160deg,#f2c85a 0%,#84b6d9 30%,#2d7655 68%,#ef9b32 100%);display:flex;align-items:center;justify-content:center;font-size:7px;text-align:center;color:#fff}
+.about-info{font-size:9px;line-height:1.45;white-space:nowrap}
+.about-info .name{font-size:10px;margin-bottom:7px}
+@media(max-width:600px){
+ header{padding:0 10px}.brand{gap:10px}nav{gap:12px;margin-right:0}
+ .wrap{width:100%}.dashboard-hero{height:188px}.poster{right:12px;width:100px;height:140px}
+ .hero-text{width:64%;font-size:9px}.home-cards{gap:10px;padding:18px 5%}
+ .home-card{height:150px}.blank-photo{height:78px}
+ .teacher-area{padding:14px 15px;height:auto}.teacher-grid{gap:10px;grid-template-rows:repeat(2,70px)}
+ .about-card{max-width:90%;gap:15px;padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span>SMKN 4 TASIKMALAYA</span></div>
+  <nav>
+    <a onclick="showPage('dashboard')">dashboard</a>
+    <a onclick="showPage('guru')">Data Guru</a>
+    <a onclick="showPage('about')">about</a>
+  </nav>
+</header>
+
+<section id="dashboard" class="page active">
+  <div class="dashboard-hero">
+    <p class="hero-text">jurusan di Sekolah Menengah Kejuruan (SMK)<br>
+      yang mempelajari pembuatan, pengelolaan, pengujian,<br>
+      dan pemeliharaan perangkat lunak (software), aplikasi, situs web, serta gim</p>
+    <div class="poster">
+      <div class="minihead">SMK NEGERI 4 TASIKMALAYA</div>
+      <div class="poster-title">PENGEMBANGAN<br>PERANGKAT LUNAK<br>DAN PPLG</div>
+      <div class="poster-small">Profil jurusan dan informasi sekolah</div>
+      <div class="figures">●　●</div>
+    </div>
+    <button class="hero-button" onclick="showPage('guru')">Kenali Guru　⟶</button>
+  </div>
+  <div class="home-cards">
+    <div class="home-card"><div class="blank-photo"></div><p>Nama1</p></div>
+    <div class="home-card"><div class="blank-photo"></div><p>Nama2</p></div>
+    <div class="home-card"><div class="blank-photo"></div><p>Nama3</p></div>
+    <div class="home-card"><div class="blank-photo"></div><p>Nama4</p></div>
+  </div>
+</section>
+
+<section id="guru" class="page">
+  <div class="titlebar">Data Guru</div>
+  <div class="teacher-area">
+    <div class="teacher-grid">
+      <div class="teacher-card"><div class="blank-photo"></div><p>Bu Lisye</p></div>
+      <div class="teacher-card"><div class="blank-photo"></div><p>pak andi</p></div>
+      <div class="teacher-card"><div class="blank-photo"></div><p>pak bintang</p></div>
+      <div class="teacher-card"><div class="blank-photo"></div><p>Bu suminar</p></div>
+      <div class="teacher-card"><div class="blank-photo"></div><p>Pak Ihsan</p></div>
+      <div class="teacher-card"><div class="blank-photo"></div><p>Pak adi</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="page">
+  <div class="about-title">About<small>identitas singkat membuat web</small></div>
+  <div class="about-card">
+    <div class="profile-photo">Foto profil</div>
+    <div class="about-info">
+      <div class="name">RENDI AHMAD ZAENUDIN</div>
+      <div>kelas: XI PPLG 1</div>
+      <div>hobi: tidak tahu</div>
+      <div>cita-cita: membahagiakan orang tua</div>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+function showPage(pageId){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+}
+</script>
+</body>
+</html>
